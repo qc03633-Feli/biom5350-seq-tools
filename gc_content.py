@@ -32,6 +32,11 @@ def gc_content(seq):
         return 0.0
     return sum(b in "GC" for b in counted) / len(counted)
 
+def at_content(seq):
+    counted = [b for b in seq if b in "ACGT"]
+    if not counted:
+        return 0.0
+    return sum(b in "AT" for b in counted) / len(counted)
 
 def main():
     if len(sys.argv) != 2:
@@ -39,7 +44,7 @@ def main():
         sys.exit(1)
     for name, seq in read_fasta(sys.argv[1]):
         seq_length = len(seq)
-        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%\tLength = {seq_length} ")
+        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%\tLength = {seq_length}\tAT = {100 * at_content(seq):.1f}%")
 
 
 if __name__ == "__main__":
