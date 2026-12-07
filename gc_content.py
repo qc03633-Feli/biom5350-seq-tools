@@ -42,10 +42,18 @@ def main():
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
+
+    gc_values = []
+
     for name, seq in read_fasta(sys.argv[1]):
         seq_length = len(seq)
-        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%\tLength = {seq_length}\tAT = {100 * at_content(seq):.1f}%")
+        gc_values.append(100 * gc_content(seq))
 
+        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%\tLength = {seq_length}\tAT = {100 * at_content(seq):.1f}%")
+    
+    if gc_values:
+        mean_gc = sum(gc_values) / len(gc_values)
+        print(f"Mean GC content = {mean_gc:.1f}%")
 
 if __name__ == "__main__":
     main()
